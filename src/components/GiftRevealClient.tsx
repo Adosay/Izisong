@@ -119,7 +119,7 @@ export function GiftRevealClient({
   const shareUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/gift/${order.slug}`
-      : `https://www.izisong.app/gift/${order.slug}`;
+      : `https://www.izisong.com/gift/${order.slug}`;
 
   const waShareHref = `https://wa.me/?text=${encodeURIComponent(
     `${occ.emoji} Surprise magique pour ${order.recipientName} ! Ouvre ton cadeau musical personnalisé ici 👉 ${shareUrl}`

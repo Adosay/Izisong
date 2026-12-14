@@ -238,7 +238,7 @@ export async function createIziSongChariowCheckout(params: {
   const safeEmail =
     params.customerEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(params.customerEmail.trim())
       ? params.customerEmail.trim()
-      : `gift.${params.orderId.slice(0, 8)}@izisong.app`;
+      : `gift.${params.orderId.slice(0, 8)}@izisong.com`;
 
   const basePayload: Record<string, unknown> = {
     product_id: productId,

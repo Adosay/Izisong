@@ -68,7 +68,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span style={{ color: "#F5C451" }}>Des 3 000 FCFA (4,99 EUR) · Wave, OM &amp; Carte</span>
-          <span style={{ color: "#FFFFFF" }}>www.izisong.app</span>
+          <span style={{ color: "#FFFFFF" }}>www.izisong.com</span>
         </div>
       </div>
     ),

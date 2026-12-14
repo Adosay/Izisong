@@ -171,7 +171,7 @@ export const MUSIC_STYLES: {
   },
 ];
 
-export const SITE_URL_DEFAULT = "https://www.izisong.app";
+export const SITE_URL_DEFAULT = "https://www.izisong.com";
 
 export function getCanonicalSiteUrl(): string {
   const configured = (process.env.NEXT_PUBLIC_SITE_URL || "").trim();
