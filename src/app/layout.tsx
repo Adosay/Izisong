@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MetaPixel } from "@/components/MetaPixel";
 import { getCanonicalSiteUrl } from "@/lib/types";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className="min-h-screen antialiased selection:bg-amber-400/30 selection:text-amber-100">
+        <MetaPixel />
         {children}
       </body>
     </html>

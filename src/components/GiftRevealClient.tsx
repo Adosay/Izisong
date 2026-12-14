@@ -13,6 +13,7 @@ import {
   Sparkles,
   Volume2,
 } from "lucide-react";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import { OCCASIONS, type SongOrder } from "@/lib/types";
 
 function playMagicalChime() {
@@ -57,6 +58,27 @@ export function GiftRevealClient({
   const [copiedLink, setCopiedLink] = useState(false);
 
   const occ = OCCASIONS.find((o) => o.id === order.occasion) || OCCASIONS[0];
+
+  // Track Meta Purchase once per real paid order (never on demo)
+  useEffect(() => {
+    if (order.id === "demo-maya-noel") return;
+    if (!["paid", "generating", "ready"].includes(order.status)) return;
+    try {
+      const storageKey = `izisong_meta_purchase_${order.id}`;
+      if (window.sessionStorage.getItem(storageKey)) return;
+      window.sessionStorage.setItem(storageKey, "1");
+    } catch {
+      // ignore storage errors
+    }
+    trackMetaEvent("Purchase", {
+      content_name: order.songTitle || "IZISONG Chanson",
+      content_ids: [order.pack],
+      content_type: "product",
+      num_items: order.pack === "pack3" ? 3 : 1,
+      value: Number(order.amountEur) || 4.99,
+      currency: "EUR",
+    });
+  }, [order.id, order.status, order.songTitle, order.pack, order.amountEur]);
 
   useEffect(() => {
     if (order.status === "ready" && order.audioUrl) return;

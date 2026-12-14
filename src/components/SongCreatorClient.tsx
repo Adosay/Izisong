@@ -16,6 +16,7 @@ import {
   Sparkles,
   Wand2,
 } from "lucide-react";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import {
   MUSIC_STYLES,
   OCCASIONS,
@@ -120,6 +121,13 @@ export function SongCreatorClient({
       setDraftOrder(data.order);
       setEditedTitle(data.order.songTitle);
       setEditedLyrics(data.order.lyrics);
+      trackMetaEvent("ViewContent", {
+        content_name: data.order.songTitle || "IZISONG Paroles",
+        content_category: occasion,
+        content_type: "product",
+        value: SONG_PACKS[selectedPack].priceEur,
+        currency: "EUR",
+      });
       setTimeout(() => {
         document.getElementById("lyrics-preview")?.scrollIntoView({ behavior: "smooth" });
       }, 100);
@@ -141,6 +149,14 @@ export function SongCreatorClient({
     }
     setCheckoutError(null);
     setCheckoutBusy(method);
+    trackMetaEvent("InitiateCheckout", {
+      content_name: SONG_PACKS[selectedPack].name,
+      content_ids: [selectedPack],
+      content_type: "product",
+      num_items: selectedPack === "pack3" ? 3 : 1,
+      value: SONG_PACKS[selectedPack].priceEur,
+      currency: "EUR",
+    });
     try {
       const res = await fetch("/api/billing/checkout", {
         method: "POST",
